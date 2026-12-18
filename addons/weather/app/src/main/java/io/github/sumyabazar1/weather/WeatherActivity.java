@@ -2,6 +2,7 @@ package io.github.sumyabazar1.weather;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -57,12 +58,18 @@ public final class WeatherActivity extends Activity {
     private boolean bothUnits;
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(WeatherLocale.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_weather);
         place = getSharedPreferences(PREFS, MODE_PRIVATE);
         options = getSharedPreferences("options", MODE_PRIVATE);
         readOptions();
+        WeatherProvider.schedule(this);
         root = findViewById(R.id.root);
         content = findViewById(R.id.content);
         message = findViewById(R.id.message);
@@ -118,6 +125,8 @@ public final class WeatherActivity extends Activity {
                 if (result != null) {
                     lastReport = result;
                     updatedAt = new Date();
+                    WeatherStore.save(this, result);
+                    getContentResolver().notifyChange(WeatherProvider.CURRENT, null);
                     show(result);
                 }
                 else if (!shown) message.setText(R.string.offline);
@@ -355,6 +364,8 @@ public final class WeatherActivity extends Activity {
                             .putLong("lat", Double.doubleToRawLongBits(p.latitude))
                             .putLong("lon", Double.doubleToRawLongBits(p.longitude))
                             .apply();
+                    WeatherStore.clear(this);
+                    getContentResolver().notifyChange(WeatherProvider.CURRENT, null);
                     lastReport = null;
                     shown = false;
                     content.setVisibility(View.INVISIBLE);

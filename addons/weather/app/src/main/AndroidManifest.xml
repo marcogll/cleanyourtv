@@ -4,8 +4,10 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
-    <!-- The only permission: Open-Meteo, for the place search, the weather and the air quality. -->
+    <!-- Open-Meteo: the place search, the weather and the air quality. BOOT_COMPLETED is only so the
+         periodic refresh job (setPersisted) is restored after a reboot. No location permission is used. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="false"
@@ -30,5 +32,17 @@
             </intent-filter>
             <meta-data android:name="com.gathin.tvhome.card" android:resource="@xml/module_card" />
         </activity>
+
+        <!-- The launcher's line under the clock reads this provider; it never uses the network itself. -->
+        <provider
+            android:name=".WeatherProvider"
+            android:authorities="io.github.sumyabazar1.weather.provider"
+            android:exported="true" />
+
+        <!-- Short periodic Open-Meteo read, no resident service. -->
+        <service
+            android:name=".WeatherJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>
