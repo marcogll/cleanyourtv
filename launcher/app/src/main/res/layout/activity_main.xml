@@ -318,6 +318,24 @@
                             android:textAllCaps="true"
                             android:visibility="gone" />
                     </LinearLayout>
+
+                    <!-- Current weather published by the Weather add-on (show_weather). Not focusable: the
+                         remote's D-pad must keep the same path through the header and the grid. -->
+                    <TextView
+                        android:id="@+id/weatherLine"
+                        android:gravity="left"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="3dp"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:textColor="#A6FFFFFF"
+                        android:textSize="12sp"
+                        android:fontFamily="@string/font_regular"
+                        android:letterSpacing="0.06"
+                        android:focusable="false"
+                        android:visibility="gone" />
                 </LinearLayout>
 
             </LinearLayout>

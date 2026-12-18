@@ -149,4 +149,21 @@
     <string name="clock_format_system">Sistema</string>
     <string name="clock_format_12">12 horas</string>
     <string name="clock_format_24">24 horas</string>
+    <!-- Línea del clima bajo el reloj, del add-on Weather (fork local). -->
+    <string name="weather_line">Clima: %1$d° %2$s · %3$s</string>
+    <string name="weather_line_f">Clima: %1$d °F %2$s · %3$s</string>
+    <string name="weather_no_city">Clima: elige tu ciudad en la app Clima</string>
+    <string name="weather_no_data">Clima: aún sin datos · abre la app Clima</string>
+    <string name="weather_clear">Despejado</string>
+    <string name="weather_fair">Mayormente despejado</string>
+    <string name="weather_partly">Parcialmente nublado</string>
+    <string name="weather_cloudy">Nublado</string>
+    <string name="weather_fog">Niebla</string>
+    <string name="weather_drizzle">Llovizna</string>
+    <string name="weather_rain">Lluvia</string>
+    <string name="weather_snow">Nieve</string>
+    <string name="weather_showers">Chubascos</string>
+    <string name="weather_snow_showers">Chubascos de nieve</string>
+    <string name="weather_thunder">Tormenta</string>
+    <string name="weather_unknown">Desconocido</string>
 </resources>
